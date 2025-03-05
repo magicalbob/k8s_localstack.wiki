@@ -16,10 +16,16 @@
 		                             Name: (if .Tags then (.Tags[] | 
 		                                                   select(.Key == "Name") | .Value)
 		                                    else
+
+
 		                                                   "No Name"
 		                                    end), 
 		                             State: .State.Name
 		                            }'
+
+        or another one:
+
+                aws ec2 describe-instances | jq -r '.Reservations[].Instances[] | "\(.KeyName) \(.State.Name) \(.InstanceId)"'
 
 	Note: aws ec2 describe instances has --max-items arg to only get spec number.
 
